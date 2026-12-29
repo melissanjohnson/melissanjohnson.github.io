@@ -1,0 +1,43 @@
+---
+layout: default
+---
+
+<section class="hero-panel">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ site.data.home.eyebrow }}</p>
+    <h1>{{ site.data.home.headline }}</h1>
+    <p class="hero-lede">{{ site.data.home.lede }}</p>
+    <p class="hero-sublede">{{ site.data.home.sublede }}</p>
+
+    <div class="hero-actions">
+      {% for item in site.data.home.cta %}
+        <a class="btn btn-pink" href="{{ item.url | relative_url }}">{{ item.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="hero-sidebar">
+    <div class="info-card info-card-rainbow">
+      <h2>Quick facts</h2>
+      <dl class="quick-facts">
+        {% for fact in site.data.home.quick_facts %}
+          <div>
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </aside>
+</section>
+
+<section class="feature-grid" aria-label="Highlights">
+  {% for highlight in site.data.home.highlights %}
+    <article class="feature-card">
+      <h2>{{ highlight.title }}</h2>
+      <p>{{ highlight.text }}</p>
+    </article>
+  {% endfor %}
+</section>
+
+{{ content }}

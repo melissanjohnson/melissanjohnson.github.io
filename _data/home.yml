@@ -1,0 +1,28 @@
+eyebrow: Assistant Professor of Statistics and Mathematics
+headline: Melissa Innerst
+lede: I teach statistics and mathematics, study spatial statistics and time series, and love building clear, welcoming data experiences.
+sublede: Based in Huntingdon, Pennsylvania, with roots in San Antonio and graduate training from Baylor University.
+
+cta:
+  - label: About me
+    url: /bio/
+  - label: Teaching
+    url: /teaching/
+  - label: CV
+    url: /cv/
+
+highlights:
+  - title: Research
+    text: Spatial statistics, time series analysis, statistical computing, graphics, survival analysis, and statistics education.
+  - title: Teaching
+    text: Undergraduate and graduate courses in probability, statistics, data science, and calculus.
+  - title: Life outside the office
+    text: Saxophone, baking, fishing, and spending time with family and dogs.
+
+quick_facts:
+  - label: Current role
+    value: Assistant Professor at Juniata College
+  - label: Location
+    value: Huntingdon, PA
+  - label: Home base
+    value: San Antonio, TX

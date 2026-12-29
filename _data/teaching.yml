@@ -1,0 +1,30 @@
+- institution: Juniata College
+  terms:
+    - term: Summer 2021
+      courses:
+        - DS 530: Multivariate Techniques
+    - term: Spring 2021
+      courses:
+        - MAT 220: Introduction to Probability and Statistics
+        - MA 205: Elementary Statistics (2 sections)
+    - term: Fall 2020
+      courses:
+        - MA 220: Introduction to Probability and Statistics
+        - DS 110: Introduction to Data Science
+        - MA 100: Precalculus
+    - term: Spring 2020
+      courses:
+        - MA 220: Introduction to Probability and Statistics
+        - MA 130: Calculus I
+        - MA 321: Multivariate Statistics
+    - term: Fall 2019
+      courses:
+        - MA 220: Introduction to Probability and Statistics
+        - DS 110: Introduction to Data Science
+
+- institution: Baylor University
+  terms:
+    - term: Graduate instructor
+      courses:
+        - STA 1380: Elementary Statistics
+        - STA 3381: Probability and Statistics

@@ -1,56 +1,19 @@
 ---
-layout: default
+layout: page
 title: 'Teaching'
+permalink: /teaching/
+subtitle: A running list of courses I’ve taught and what I’ve covered.
 ---
 
-<h1>Teaching</h1>
-  
-  <h4>Juniata College</h4>
-  
-  <p class="content" style="padding:0px;margin:0px 20px 0px;">
-        <ul>
-    <li>SUMMER 2021</li>
+{% for institution in site.data.teaching %}
+  <h2>{{ institution.institution }}</h2>
+
+  {% for term in institution.terms %}
+    <h4>{{ term.term }}</h4>
     <ul>
-      <li>DS 530: Multivariate Techniques </li>
+      {% for course in term.courses %}
+        <li>{{ course }}</li>
+      {% endfor %}
     </ul>
-  </ul>
-    <ul>
-    <li>SPRING 2021</li>
-    <ul>
-      <li>MAT 220: Introduction to Probability and Statistics </li>
-      <li>MA 205: Elementary Statistics (2 sections)</li>
-    </ul>
-  </ul>
-    <ul>
-    <li>FALL 2020</li>
-    <ul>
-      <li> MA 220: Introduction to Probability and Statistics</li>
-      <li> DS 110: Introduction to Data Science</li>
-      <li> MA 100: Precalculus </li>
-    </ul>
-  </ul>
-    <ul>
-    <li>Spring 2020</li>
-    <ul>
-      <li> MA 220: Introduction to Probability and Statistics</li>
-      <li> MA 130: Calculus I </li>
-      <li> MA 321: Multivariate Statistics </li>
-    </ul>
-  </ul>
-  
-  <ul>
-    <li>Fall 2019</li>
-    <ul>
-      <li> MA 220:Introduction to Probability and Statistics</li>
-      <li> DS 110: Introduction to Data Science </li>
-    </ul>
-  </ul>
-  </p>
-  
-  <p class="content" style="padding:0px;margin:0px 20px 0px;">
-  <h4>Baylor University</h4>
-  <ul>
-    <li> STA 1380: Elementary Statistics</li>
-    <li> STA 3381: Probability and Statistics</li>
-  </ul>
-  </p>
+  {% endfor %}
+{% endfor %}
