@@ -12,6 +12,97 @@ body {
   padding-top: 50px;
 }
 
+html.js-cursor-active,
+html.js-cursor-active body {
+  cursor: none;
+}
+
+.glitter-cursor,
+.glitter-sparkle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+}
+
+.glitter-cursor {
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 105, 180, 0.95) 35%, rgba(255, 20, 147, 0.15) 75%, rgba(255, 20, 147, 0) 100%);
+  box-shadow:
+    0 0 8px rgba(255, 182, 193, 0.95),
+    0 0 18px rgba(255, 105, 180, 0.7),
+    0 0 28px rgba(255, 20, 147, 0.45);
+}
+
+.glitter-cursor::before,
+.glitter-cursor::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 182, 193, 0.45);
+  opacity: 0.7;
+  animation: glitter-pulse 1.1s ease-out infinite;
+}
+
+.glitter-cursor::after {
+  inset: -12px;
+  animation-delay: 0.35s;
+}
+
+.glitter-sparkle {
+  width: var(--sparkle-size, 8px);
+  height: var(--sparkle-size, 8px);
+  margin-left: calc(var(--sparkle-size, 8px) / -2);
+  margin-top: calc(var(--sparkle-size, 8px) / -2);
+  opacity: 0.95;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 182, 193, 0.95) 35%, rgba(255, 20, 147, 0.95) 65%, rgba(255, 105, 180, 0.2) 100%);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px rgba(255, 182, 193, 0.95));
+  animation: glitter-fade var(--sparkle-duration, 900ms) ease-out forwards;
+}
+
+@keyframes glitter-pulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes glitter-fade {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sparkle-dx, 0px), var(--sparkle-dy, -24px), 0) rotate(var(--sparkle-rot, 180deg)) scale(0.15);
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  html.js-cursor-active,
+  html.js-cursor-active body {
+    cursor: auto;
+  }
+
+  .glitter-cursor,
+  .glitter-sparkle {
+    display: none;
+  }
+}
+
 .content {
   padding: 40px 15px;
 }
