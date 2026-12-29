@@ -1,25 +1,15 @@
-<nav class="navbar navbar-default navbar-fixed-top site-navbar">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    </div>
+<nav aria-label="Primary" data-layout="top" data-style="floating" data-width="content" data-tone="normal" data-side="left" class="site-nav">
+  <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
-    <div id="navbar" class="collapse navbar-collapse">
-      <ul class="nav navbar-nav navbar-right">
-        {% for item in site.data.navigation %}
-          {% assign is_active = false %}
-          {% if page.url == item.url %}
-            {% assign is_active = true %}
-          {% endif %}
-          <li class="{% if is_active %}active{% endif %}"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
+  <ul>
+    {% for item in site.data.navigation %}
+      <li>
+        <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <button type="button" class="btn-primary site-theme-toggle" data-theme-toggle aria-pressed="false">
+    <span data-theme-toggle-label>Use dark mode</span>
+  </button>
 </nav>

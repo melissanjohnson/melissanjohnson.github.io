@@ -11,7 +11,7 @@ layout: default
 
     <div class="hero-actions">
       {% for item in site.data.home.cta %}
-        <a class="btn btn-pink" href="{{ item.url | relative_url }}">{{ item.label }}</a>
+        <a class="btn-primary" href="{{ item.url | relative_url }}">{{ item.label }}</a>
       {% endfor %}
     </div>
   </div>
